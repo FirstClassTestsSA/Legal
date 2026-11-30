@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!--
+  Keep <meta charset> above this comment: the HTML standard requires it within the first
+  1024 bytes of the file (moved here 30 Nov 2026; the comment used to sit above <html>).
+  Data deletion request page - First Class Tests SA
+  RE5 copy, drafted 30 Nov 2026 from fctsa-delete-data.html (last updated 25 Nov 2026,
+  Legal 90062e2). Engine-generic changes from that page (30 Nov 2026 check; FCTSA's live
+  page lacks them until its next version): <meta charset> moved into the first 1024 bytes;
+  section 3 "and settings" and the sentence that Play Console reports kept for tax records
+  stay for as long as tax law requires (Play: tell users clearly what is kept and why,
+  support.google.com/googleplay/android-developer/answer/13327111).
+  Clone notes (to produce re1-delete-data.html or another app's page).
+  Swap ONLY the items marked with an inline SWAP comment in the body:
+    1. Page title            app display name
+    2. App name              header meta block and section 1
+    3. Package id            za.co.fctsa.re5  to  .re1 (or the new app's)
+    4. Privacy-policy link   re5-privacy-policy.html  to  re1- (or the new app's)
+  Also update the "Last updated" date, and check the quoted app copy against the clone's
+  config.json: the "Restore previous purchase" label (In short and section 3) and the share
+  rewards (section 4).
+  Everything else (developer name, contact email, the RevenueCat / Google /
+  Expo framing, and the request steps) is identical across all three apps, apart from the
+  engine-generic changes listed above.
+  Data paths as of 30 Nov 2026 are listed in the privacy policy's header comment.
+  Styling is self-contained below and renders standalone without any external
+  stylesheet. To match the privacy policy exactly, paste that file's style block
+  in place of the one below; the markup here is plain semantic HTML.
+-->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete Your Data — RE5 Regulatory Exam Prep SA</title><!-- SWAP -->
+  <style>
+    :root { color-scheme: light; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #ffffff;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 { font-size: 1.8rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+    p, li { font-size: 1rem; }
+    .meta { color: #444; margin: 0 0 1.5rem; }
+    .meta strong { color: #1a1a1a; }
+    .short {
+      background: #f5f6f7;
+      border: 1px solid #e2e4e6;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .steps {
+      background: #f0f6ff;
+      border: 1px solid #cfe0f5;
+      border-radius: 8px;
+      padding: 1rem 1.25rem 1rem 2.5rem;
+      margin: 1rem 0;
+    }
+    .steps li { margin: 0.4rem 0; }
+    code {
+      background: #eef0f2;
+      border-radius: 4px;
+      padding: 0.1rem 0.35rem;
+      font-size: 0.95em;
+    }
+    a { color: #1558b0; }
+    hr { border: none; border-top: 1px solid #e2e4e6; margin: 2.5rem 0 1.25rem; }
+    footer { color: #444; }
+    footer strong { color: #1a1a1a; }
+    @media print { .steps, .short { background: #fff; } }
+  </style>
+</head>
+<body>
+
+  <h1>Delete Your Data</h1>
+  <p class="meta">
+    <strong>RE5 Regulatory Exam Prep SA</strong><!-- SWAP --><br>
+    Published by First Class Tests SA<br>
+    Last updated: 30 November 2026
+  </p>
+
+  <div class="short">
+    <strong>In short:</strong> This app has no user accounts and no sign-in. If you bought the
+    unlock, you can ask us by email to delete your purchase record, which RevenueCat keeps for
+    us; we will do so within 30 days. After that, your paid content may lock on your phone until
+    you tap "Restore previous purchase". Google keeps its own record of the transaction, which we
+    can see in Play Console (Google's website for app publishers) but cannot delete. Expo, which
+    delivers our content updates, keeps update-check records for us that we cannot match to you
+    ourselves; on request we will ask Expo about them (see section 4).
+  </div>
+
+  <h2>1. Scope</h2>
+  <p>
+    This page explains how to request deletion of personal information processed by
+    RE5 Regulatory Exam Prep SA<!-- SWAP --> (Google Play package
+    <code>za.co.fctsa.re5</code><!-- SWAP -->), published by First Class Tests SA
+    ("we", "us"). For the purposes of the Protection of Personal Information Act, 2013
+    (POPIA), we are the responsible party (the one who decides why and how your information is
+    used) for this limited processing.
+  </p>
+  <p>
+    The app has <strong>no user accounts and no login</strong>. There is no account to
+    delete. A deletion request therefore concerns your <strong>purchase record</strong> and,
+    if you ask, Expo's update-check records (section 4).
+  </p>
+
+  <h2>2. How to request deletion</h2>
+  <p>Send us an email with the details below and we will locate and delete your purchase record.</p>
+  <ol class="steps">
+    <li>Email <a href="mailto:fctsa.apps@gmail.com?subject=Data%20deletion%20request">fctsa.apps@gmail.com</a>.</li>
+    <li>Use the subject line <strong>Data deletion request</strong>.</li>
+    <li>Send it from the <strong>Google account you used to buy the unlock</strong>, which helps us verify the request.</li>
+    <li>Include your <strong>approximate purchase date</strong> and, if you have it, your
+        Google Play <strong>order ID</strong> (it starts with <code>GPA.</code> and appears
+        in your Google Play order confirmation email or receipt).</li>
+  </ol>
+  <p>
+    <strong>Processing time:</strong> we will action your request and confirm by reply
+    within <strong>30 days</strong>. We do not charge for this.
+  </p>
+
+  <h2>3. What we delete, and what happens afterwards</h2>
+  <p>
+    On request, we permanently delete the <strong>purchase / entitlement record held by
+    RevenueCat</strong> for your purchase. It holds an anonymous identifier that the app
+    created (it contains no name or email address), your purchase and entitlement records
+    (including your Google Play order number), your device's country (from the store), and
+    technical details such as the app version, the RevenueCat software version, the
+    operating-system version and the device model.
+  </p>
+  <p>
+    <strong>Afterwards:</strong> deleting the record does not cancel your Google Play purchase.
+    The app checks your unlock with RevenueCat each time it starts online, so the next time it
+    does, RevenueCat may create a new, empty record for the same identifier and your paid
+    content may lock on that phone. To unlock it again, tap "Restore previous purchase" in the
+    app; this creates a new record holding your purchase. While the app stays installed and is
+    used online, a record exists for it again (without your purchase unless you restore it);
+    uninstall the app first if you do not want that.
+  </p>
+  <p>
+    Every installation, including ones that never bought anything, has an anonymous RevenueCat
+    record, created the first time the app goes online. It holds no name or contact details.
+    The app does not show its identifier and there is no order to look it up by, so we cannot
+    find it.
+  </p>
+  <p>
+    <strong>What Google shows us.</strong> In Play Console, Google shows us a record of each
+    purchase: the order number, date, product and price, your country and, for some sales,
+    your state, city and postcode, and the device model. It also lets us find an order by the
+    buyer's email address. We use this only for refunds, support, deletion requests and tax
+    records, and we cannot delete Google's copy (see section 4). Any reports we have downloaded
+    from Play Console for our tax records are kept for as long as tax law requires. When you
+    email us, we also hold your email address and whatever your message contains, only for as
+    long as we need to deal with your request.
+  </p>
+  <p>
+    Your study progress, quiz results, bookmarks and settings are kept <strong>on your device</strong>
+    and are never sent to us. Uninstalling the app, or clearing its storage, removes them from
+    your phone; no request to us is needed. If Android backup is switched on for your Google
+    account, a copy is also kept in your Google account's device backup. Google lets you delete
+    only the whole device backup (all apps and settings), not this app's part of it.
+  </p>
+
+  <h2>4. What is kept by Google and Expo</h2>
+  <p>
+    <strong>Google Play (Google)</strong> keeps its own record of the transaction —
+    including your payment and order history — and retains it for legal, financial, and
+    tax-compliance reasons. This is <strong>Google's retention under Google's policies,
+    not ours</strong>, and we cannot delete it on your behalf. You can review the data
+    tied to your Google account, and the controls available to you, at
+    <a href="https://myaccount.google.com/data-and-privacy">myaccount.google.com/data-and-privacy</a>.
+  </p>
+  <p>
+    <strong>Expo</strong> delivers our content updates. Each time the app is opened fresh, it
+    asks Expo whether new question content is available. The check carries a random
+    installation identifier that the app creates the first time it runs, together with technical
+    labels such as the platform, the app's runtime version and update channel, the identifiers
+    of the content built into the app and of the content currently running, and a user-agent
+    string. Like any internet request, it also reveals your IP address to Expo. If a version of
+    the app's content has failed to start on your phone, later checks also list the failed
+    versions' identifiers; if the update system itself fails at start-up, the next check carries
+    a short technical error message, once.
+  </p>
+  <p>
+    Expo stores the installation identifier, your IP address and any failed-update identifiers
+    with its records, on our behalf, to roll out updates, count installations and failed
+    updates, and measure use of its service. Expo states that it deletes the start-up error
+    text after three days; it has not published how long it keeps the rest. Because the app does
+    not show you the installation identifier, we cannot look these records up ourselves:
+    contact us and we will ask Expo, which keeps them for us, whether it can find and delete
+    them.
+  </p>
+  <p>
+    Clearing the app's storage makes the app create new identifiers for Expo and RevenueCat the
+    next time it starts. This does not delete the records Expo or RevenueCat already hold; it only
+    means future checks use new identifiers, and records deleted on request start again the next
+    time the app goes online. Clearing storage also erases your study progress, bookmarks and any
+    free questions or mock-exam credit earned by sharing; a purchased unlock comes back
+    automatically the next time the app is online. Uninstalling and reinstalling may not give new
+    identifiers: if Android backup is switched on, Android restores the app's saved data,
+    including the old identifiers, when the app is reinstalled. If you have bought the unlock,
+    RevenueCat's software also keeps a copy of your RevenueCat identifier with Google Play
+    services on your phone; if Android backup is switched on, Google keeps that copy when the
+    app is uninstalled and restores it to a new phone set up from your backup. When you restore
+    or buy the unlock, the app sends that earlier identifier to RevenueCat, which links the old
+    and new records. Expo describes its update-check data at
+    <a href="https://docs.expo.dev/eas-update/store-privacy-declarations/">docs.expo.dev/eas-update/store-privacy-declarations</a>;
+    its general privacy policy is at <a href="https://expo.dev/privacy">expo.dev/privacy</a>.
+  </p>
+
+  <hr>
+
+  <footer>
+    <p>
+      For the full picture of what we process and why, see our
+      <a href="re5-privacy-policy.html"><!-- SWAP -->Privacy Policy</a>.
+    </p>
+    <p>
+      <strong>First Class Tests SA</strong><br>
+      Email: <a href="mailto:fctsa.apps@gmail.com">fctsa.apps@gmail.com</a>
+    </p>
+  </footer>
+
+</body>
+</html>

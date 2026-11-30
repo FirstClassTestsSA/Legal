@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Keep <meta charset> above this comment: the HTML standard requires it within the first
+  1024 bytes of the file (moved here 30 Nov 2026; the comment used to sit above <html>).
+  CLONABLE PORTFOLIO TEMPLATE — RE5 copy, drafted 30 Nov 2026 from fctsa-privacy-policy.html
+  (effective 25 Nov 2026, Legal 90062e2). Engine-generic changes from that page (30 Nov 2026
+  check; FCTSA's live page lacks them until its next version): <meta charset> moved into the
+  first 1024 bytes; §4 "and settings" and the share-counting paragraph (Android backup
+  included); §12 the link to the deletion page, and the objection bullet limited to a buyer's
+  RevenueCat record (a non-buyer's cannot be found); §13 worded for a page with no change note.
+  Swap points for each new app (RE1, PSIRA, K53, etc.):
+    1. APP NAME "RE5 Regulatory Exam Prep SA": <title>, meta block, In short, §1, the §3(b) Settings path.
+    2. PACKAGE ID za.co.fctsa.re5: §1.
+    3. DOMAIN AND AUDIENCE: §10 ("adults (18+)", "the RE5 regulatory examination for
+       representatives under South Africa's Financial Advisory and Intermediary Services (FAIS)
+       Act"; K53/learners may be 16+).
+    4. APP COPY QUOTED: the "Restore previous purchase" label (§3(b)) and the share rewards
+       ("free questions or mock-exam credit earned by sharing", §3(b); "the free questions and
+       mock-exam credit that sharing earns", §4); check them against the clone's config.json.
+    5. DATES: effective date. This is RE5's first version, so it has no "What changed" note and
+       no archived previous version: from the next version on, add both (fctsa-privacy-policy.html
+       shows the pattern) and keep the old page as re5-privacy-policy-<date>.html.
+    6. LINK: the deletion page's file name in §12 (re5-delete-data.html).
+  Everything else (data paths, processors, POPIA framing) is engine-generic and stays as-is
+  UNLESS a new app adds an SDK that transmits data — re-run the SDK audit before reusing.
+  Data paths as of 30 Nov 2026 (expo-updates 58.0.22, expo-eas-client 58.0.2,
+  react-native-purchases 10.16.0). RE5's src (apart from the generated picture map), modules,
+  plugins, app.config.ts, package.json and package-lock.json equal FCTSA's main on 30 Nov 2026,
+  so these are FCTSA's data paths:
+    - RevenueCat + Google Play Billing: unlock and price check at every start and again on return
+      to the app when its cache is old (anonymous app user ID plus device metadata); while the
+      price is unknown, the price alone is read again when the unlock sheet opens or the app
+      returns to the front; purchase; restore. Google Play automatic protection (once switched
+      on in Play Console, App integrity) checks the install when the app opens. Play Console
+      shows the publisher order records (searchable by buyer email; sales reports with
+      buyer country/state/city/postcode and device model). RE5: no RevenueCat call runs while
+      config.json monetization.revenueCatAndroidApiKey is empty (stub mode: nothing can be
+      bought; internal testing only); this page describes the app as released, with its key.
+    - RevenueCat's Android SDK (with play-services-auth-blockstore, in every RE5 build through
+      react-native-purchases 10.16.0) also stores a BUYER's anonymous app user ID in Google Play
+      services' Block Store, with cloud backup on, and at Restore or after a purchase sends it to
+      RevenueCat to alias it to the current ID (section 3; section 8 names the exception).
+    - Expo: content-update check at every cold start: random per-install ID (EAS-Client-ID) plus
+      the IP address. Failed-update IDs (up to 5) go with every later check while those updates
+      stay on the phone; an expo-updates start-up error text (max 1024 chars) goes once after an
+      emergency launch.
+    - android:allowBackup=true with no rules: Auto Backup copies app data, including the Expo ID.
+    - Share counting: the Android share sheet reports whether a target was picked and, on
+      Android 15+, its coarse kind (app, Direct Share shortcut, the sheet's own Copy or Edit,
+      other; Copy and Edit never count); the chosen component is tested for presence, never
+      read (modules/share-sheet). The count is a local integer (re5:shareReward) and the mock
+      credit a local record (re5:bonusMock); no network call is made, but Auto Backup copies
+      both with the rest of the app's data (section 4).
+  Play Data safety must declare Device or other IDs and Crash logs for Expo (Expo's
+  "Store privacy declarations" page, Nov 2026) on top of RevenueCat's purchase-history entries.
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — RE5 Regulatory Exam Prep SA</title>
+<style>
+  :root { color-scheme: light; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: #1a1a1a;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    background: #ffffff;
+  }
+  h1 { font-size: 1.7rem; margin-bottom: 4px; }
+  h2 { font-size: 1.15rem; margin-top: 32px; border-bottom: 1px solid #e5e5e5; padding-bottom: 4px; }
+  .meta { color: #666; font-size: 0.9rem; margin-bottom: 24px; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: #1a5fb4; }
+  code { background: #f4f4f4; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+  .summary { background: #f6f8fa; border: 1px solid #e5e5e5; border-radius: 8px; padding: 14px 18px; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<div class="meta">
+  <strong>RE5 Regulatory Exam Prep SA</strong><br>
+  Published by First Class Tests SA<br>
+  Effective date: 30 November 2026
+</div>
+
+<div class="summary">
+  <strong>In short:</strong> RE5 Regulatory Exam Prep SA works offline. It has no user accounts and no sign-in, shows no ads, and contains no advertising or tracking tools and nothing that records what you do inside the app. It goes online automatically, when it starts with an internet connection, for two things only:
+  <ul>
+    <li>to check your unlock and its price with Google Play and RevenueCat (this check can run again when you come back to the app after a few minutes, and when you buy or restore the unlock; if the price has not loaded yet, the app also asks for it again when you open the unlock screen or come back to the app); Google Play may also check that the app was installed from Google Play; and</li>
+    <li>to check Expo for new question content.</li>
+  </ul>
+  Expo, our update provider, keeps a record of each update check and gives us counts of installations and failed updates; RevenueCat, our purchase provider, gives us statistics on purchases and on how many installations check in (see sections 3 and 5). These statistics are what Google Play's data safety section lists as "Analytics". None of this is used to identify you, build a profile of you or follow you across other apps or websites.
+</div>
+
+<h2>1. Who we are</h2>
+<p>This app, RE5 Regulatory Exam Prep SA (Google Play package <code>za.co.fctsa.re5</code>), is published by First Class Tests SA ("we", "us"). For the purposes of the Protection of Personal Information Act, 2013 (POPIA), we are the responsible party (the one who decides why and how your information is used) for the limited processing described below. This policy explains what happens to information when you use the app.</p>
+
+<h2>2. Information we do not collect</h2>
+<p>The app does not collect or ask for your name, email address, phone number, contacts, photos, precise (GPS) location, or an advertising identifier. We do not build a behavioural profile of you and we do not track you across other apps or websites.</p>
+
+<h2>3. When the app goes online, and what is sent</h2>
+<p>The app makes two kinds of online check, described below. Both run automatically when the app starts with an internet connection, and the unlock check can run again when you return to the app. There is no setting to turn them off. While you are offline, nothing is sent and the app still works fully, but you will not receive new questions and cannot buy or restore the unlock. Buying is optional. Every connection the app makes reveals your device's IP address to the provider it reaches (Google, RevenueCat or Expo). All of these connections are encrypted (HTTPS). We do not operate our own servers.</p>
+
+<p><strong>(a) Your unlock — Google Play and RevenueCat.</strong></p>
+<ul>
+  <li><strong>RevenueCat</strong> manages your unlock (entitlement) for us. Each time the app starts, and again when you return to it after a few minutes, whether or not you ever buy, the app checks your unlock and the price with RevenueCat. If the price has not loaded yet (for example, after the app started offline), the app asks RevenueCat for it again when you open the unlock screen or come back to the app. RevenueCat receives an anonymous identifier that the app creates, together with technical details such as the app version, the RevenueCat software version, the operating-system version, the device model and your device's country (from the store), and it keeps a record for that identifier. The identifier contains no name or email address. If you buy or restore the unlock, the record also holds your purchase and entitlement records, including your Google Play order number. RevenueCat gives us statistics on purchases and on how many installations check in. We do not send your name, email or contacts to RevenueCat.</li>
+  <li><strong>Google Play (Google)</strong> provides the price, processes your payment and links the purchase to your Google account. The app never sends us your card details or your Google identity. When the app opens, Google Play may also check that the app was installed from Google Play (Google Play's app-integrity protection); this check is part of Google Play and may contact Google.</li>
+  <li><strong>What Google Play shows us.</strong> In Play Console (Google's website for app publishers), Google shows us a record of each purchase: the order number, date, product and price, your country and, for some sales, your state, city and postcode, and the device model. It also lets us find an order by the buyer's email address. We use this only for refunds, support, deletion requests and tax records.</li>
+</ul>
+
+<p><strong>(b) Content updates — Expo.</strong> Each time the app is opened fresh (not when you return to it from the background), it asks Expo (expo.dev), our update-delivery provider, whether new question content is available, and downloads it if so. These requests, and any download that follows, carry technical information such as:</p>
+<ul>
+  <li>the platform (Android);</li>
+  <li>technical labels that tell Expo which version of the app and which question content you have (the app's runtime version, its update channel, and the identifiers of the content built into the app and of the content currently running);</li>
+  <li>a user-agent string, which names the network software making the request;</li>
+  <li>a <strong>random installation identifier</strong> that the app creates the first time it runs. It is not your name, email address, phone number, Google account or a hardware identifier, and the app does not show it to you or link it to you;</li>
+  <li>any technical values that Expo's servers have asked the app to send back.</li>
+</ul>
+<p>There are two kinds of failure report:</p>
+<ul>
+  <li>If the app ever crashes while starting a version of its content for the first time (usually a newly downloaded update), each later check also lists the identifiers of up to five such failed versions, until they are cleared from your phone.</li>
+  <li>Separately, if the update system cannot read its own saved files when the app starts and has to fall back to the content built into the app, the next check (once only) includes a short technical description of that error, at most about 1,000 characters.</li>
+</ul>
+<p>Expo stores the installation identifier, your IP address and any failed-update identifiers with its records of these checks. It uses them on our behalf to decide which installations receive an update when we release it gradually, to count installations and failed updates for our update statistics, and to measure how much its update service is used. We use the failure statistics to spot and withdraw a faulty update. Expo states that it does not use this data for advertising, does not combine it with other apps' data, does not work out your location from it, and deletes the start-up error text after three days (see <a href="https://docs.expo.dev/eas-update/store-privacy-declarations/" target="_blank" rel="noopener">Expo's description of this data</a>).</p>
+<p>Clearing the app's storage (Settings &gt; Apps &gt; RE5 Regulatory Exam Prep SA &gt; Storage &gt; Clear storage) makes the app create new identifiers for Expo and RevenueCat the next time it starts. It does not delete the records Expo or RevenueCat already hold; it only means future checks use new identifiers. Clearing storage also erases your study progress, bookmarks and any free questions or mock-exam credit earned by sharing; a purchased unlock comes back automatically the next time the app is online, or through the app's "Restore previous purchase" option. Uninstalling and reinstalling may not give new identifiers: if Android backup is switched on for your Google account, Android restores the app's saved data, including the old identifiers, when the app is reinstalled. If you have bought the unlock, RevenueCat's software also keeps a copy of your RevenueCat identifier with Google Play services on your phone; if Android backup is switched on, Google keeps that copy when the app is uninstalled and restores it to a new phone set up from your backup. When you restore or buy the unlock, the app sends that earlier identifier to RevenueCat, which links the old and new records.</p>
+
+<h2>4. Information kept on your device</h2>
+<p>Your study progress, quiz results, bookmarks and settings are kept on your device and are never sent to us. If Android backup is switched on for your Google account, Android also includes them in your device backup in your Google account (held by Google, not by us) and restores them if you reinstall the app or set up a new phone. Your unlock is recorded by RevenueCat (section 3(a)), and the app keeps a copy on your device so that it works offline.</p>
+<p>If you share the app from inside it, the app learns only whether you picked something in your phone's share menu and, on newer Android versions, what kind of choice it was (for example, the menu's own Copy button, which does not count), never which app or person you picked. To give you the free questions and mock-exam credit that sharing earns, it keeps a count of those shares, and whether you have earned or used that credit, on your device. Neither is ever sent to us; like your study progress, both are included in your Android backup if it is switched on.</p>
+
+<h2>5. Why we process this information</h2>
+<p>We process the limited information above to provide the app; to process your purchase and unlock the paid content; to deliver content updates and keep statistics on the installations that check for them and on any failed updates; to receive statistics on purchases and installations from RevenueCat; to handle refunds, support requests and deletion requests and keep tax records (using Google Play's order records); and to meet legal obligations. Under POPIA, our lawful bases are the performance of our agreement with you (providing and unlocking the app), our legitimate interest in operating, maintaining, and improving the app, and compliance with legal obligations such as tax law.</p>
+
+<h2>6. Who processes it</h2>
+<p>We do not sell your information and we do not share it for advertising. RevenueCat and Expo process the information described above on our behalf, as our operators under POPIA (companies that handle information for us under contract), under the data-processing terms in their terms of service. Google processes your payment, provides Play Console and runs Google Play's checks as an independent responsible party under its own privacy policy.</p>
+<ul>
+  <li>Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+  <li>RevenueCat: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></li>
+  <li>Expo: <a href="https://expo.dev/privacy" target="_blank" rel="noopener">expo.dev/privacy</a> (general policy) and <a href="https://docs.expo.dev/eas-update/store-privacy-declarations/" target="_blank" rel="noopener">its description of update-check data</a></li>
+</ul>
+
+<h2>7. International transfers</h2>
+<p>These providers operate servers outside South Africa, including in the United States, so your information may be processed in other countries. RevenueCat and Expo process it for us under the data-processing terms in their terms of service; Google processes payments under its own safeguards.</p>
+
+<h2>8. Retention</h2>
+<ul>
+  <li><strong>On your device:</strong> until you uninstall the app or clear its storage, except the copy of a buyer's RevenueCat identifier that Google Play services keeps (section 3). Any copy in your Android backup is kept under your Google account's backup settings.</li>
+  <li><strong>Google:</strong> keeps its transaction records under its own policies. Any reports we download from Play Console for tax records are kept for as long as tax law requires.</li>
+  <li><strong>RevenueCat:</strong> keeps its records for us until we delete them. Purchase records are kept for as long as needed for your purchase, refunds and tax records. We have not yet set an automatic deletion period for the records of installations that never bought anything.</li>
+  <li><strong>Expo:</strong> keeps its update-check records (installation identifier, IP address and any failed-update identifiers) on our behalf and has not published how long it keeps them. The start-up error text is kept only in Expo's raw request logs, which Expo deletes after three days.</li>
+  <li><strong>Emails you send us:</strong> see section 11.</li>
+</ul>
+
+<h2>9. Security</h2>
+<p>All of the app's connections to Google Play, RevenueCat and Expo are encrypted (HTTPS). We also reduce risk by minimising the information involved and by relying on the security measures of these providers. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
+
+<h2>10. Children</h2>
+<p>This app is intended for adults (18+) preparing for the RE5 regulatory examination for representatives under South Africa's Financial Advisory and Intermediary Services (FAIS) Act. It is not directed at children, and we do not knowingly process the personal information of children.</p>
+
+<h2>11. If you contact us</h2>
+<p>When you email us we receive your email address, your name as shown by your email provider, and whatever you include (for a deletion request, your order ID). We may use your email address to find your order in Play Console. We use this only to answer you and keep it only as long as we need to deal with your request. Our email is provided by Google (Gmail).</p>
+
+<h2>12. Your rights</h2>
+<p>Under POPIA you have the right to access, correct, or delete your personal information, to object to its processing, and to lodge a complaint with the Information Regulator of South Africa (<a href="https://inforegulator.org.za" target="_blank" rel="noopener">inforegulator.org.za</a>).</p>
+<ul>
+  <li><strong>Send requests about your information to us.</strong> We act on RevenueCat's records ourselves, and we pass requests about Expo's records to Expo. Our <a href="re5-delete-data.html">Delete Your Data</a> page explains how to ask us to delete your purchase record.</li>
+  <li><strong>Expo's update-check records</strong> hold a random installation identifier and your IP address (and any failed-update identifiers), but not your name or account, so we cannot look them up ourselves. We will ask Expo, which keeps them for us, whether it can find and delete them.</li>
+  <li><strong>Google's records</strong> of your purchase and your Google account are Google's: use <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener">myaccount.google.com</a> or contact Google.</li>
+  <li><strong>Objecting.</strong> We cannot switch the automatic checks off for one phone. If you object, we will delete your RevenueCat record if you bought the unlock (without a purchase we have no way to find it) and ask Expo about its records, and you can keep using the app offline (without buying, restoring or new questions).</li>
+</ul>
+
+<h2>13. Changes to this policy</h2>
+<p>We may update this policy from time to time. The effective date above reflects the latest version, and when we change the policy, a note at the top will summarise the change. Material changes will be reflected here or within the app.</p>
+
+<h2>14. Contact</h2>
+<p>First Class Tests SA<br>
+Email: <a href="mailto:fctsa.apps@gmail.com">fctsa.apps@gmail.com</a></p>
+
+</body>
+</html>
